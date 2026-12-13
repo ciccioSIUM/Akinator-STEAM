@@ -1,0 +1,728 @@
+body {
+	margin: 0;
+	padding: 0;
+	height: 100vh;
+	background-image: url("/immagini/sun-tornado.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+	overflow: hidden;
+}
+
+.main-container {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+.genio-container {
+	pointer-events: none;
+}
+
+#FotoGenio {
+	position: absolute;
+	top: 130px;
+	right: 50px;
+	width: 315px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.3));
+	transition: transform 0.3s ease;
+}
+
+.genio-container.zoom-in #FotoGenio {
+	animation: zoomIn 0.3s ease;
+}
+
+.genio-container.zoom-out #FotoGenio {
+	animation: zoomOut 0.3s ease;
+}
+
+@keyframes zoomIn {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.1);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+@keyframes zoomOut {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(0.9);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+#dialogoFumetto {
+	position: absolute;
+	top: -60px;
+	right: 220px;
+	width: 400px;
+	pointer-events: none;
+}
+
+.testo-fumetto {
+	position: absolute;
+	top: 95px;
+	right: 220px;
+	width: 400px;
+	font-size: 15px;
+	color: black;
+	text-align: center;
+	text-shadow: 1px 1px 2px white;
+	pointer-events: none;
+}
+
+.contenitore {
+	position: absolute;
+	top: 50px;
+	left: 50px;
+	width: 600px;
+	height: 525px;
+	background-color: #041234;
+	border-radius: 30px;
+	padding: 30px;
+	box-sizing: border-box;
+	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+	border: 3px solid #fff;
+	transition: all 0.5s ease;
+	overflow: hidden;
+}
+
+.contenitore.game-mode {
+	width: 500px;
+	height: 250px;
+	top: 150px;
+	left: 100px;
+}
+
+.contenitore.result-mode {
+	height: 565px;
+	overflow: hidden;
+}
+
+.contenitore h1 {
+	color: #fff;
+	text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+	font-size: 22px;
+	margin-top: 0;
+	margin-bottom: 20px;
+	text-align: center;
+	transition: all 0.3s ease;
+}
+
+.contenitore.game-mode h1 {
+	font-size: 22px;
+	margin-bottom: 15px;
+}
+
+.contenitore p,
+.contenitore ul {
+	transition: all 0.3s ease;
+}
+
+.contenitore.game-mode p,
+.contenitore.game-mode ul,
+.contenitore.result-mode p,
+.contenitore.result-mode ul {
+	display: none;
+}
+
+.contenitore p {
+	color: #fff;
+	line-height: 1.6;
+	margin-bottom: 15px;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+.contenitore ul {
+	color: #fff;
+	padding-left: 20px;
+	margin-bottom: 20px;
+}
+
+.contenitore li {
+	margin-bottom: 8px;
+	line-height: 1.4;
+}
+
+.contenitore b {
+	color: #ffd700;
+	font-weight: bold;
+}
+
+.inizio-bottone {
+	display: block;
+	margin: 20px auto 0;
+	padding: 12px 25px;
+	background-color: #ffd700;
+	color: #2c3e50;
+	border: none;
+	border-radius: 25px;
+	font-weight: bold;
+	font-size: 16px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.inizio-bottone:hover {
+	background-color: #ffea00;
+	transform: translateY(-2px);
+	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.answer-buttons {
+	display: none;
+	flex-direction: column;
+	align-items: center;
+	gap: 15px;
+	margin-top: 20px;
+}
+
+.buttons-row {
+	display: flex;
+	gap: 15px;
+	position: relative;
+}
+
+.contenitore.result-mode .buttons-row {
+	display: flex;
+	gap: 170px;
+	position: relative;
+	left: 120px;
+}
+
+.answer-btn {
+	padding: 12px 25px;
+	border: none;
+	border-radius: 25px;
+	font-weight: bold;
+	font-size: 16px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.yes-btn {
+	background-color: #4caf50;
+	color: white;
+}
+
+.yes-btn:hover {
+	background-color: #45a049;
+}
+
+.no-btn {
+	background-color: #f44336;
+	color: white;
+}
+
+.no-btn:hover {
+	background-color: #d32f2f;
+}
+
+.restart-btn {
+	padding: 12px 25px;
+	background-color: #ffd700;
+	color: #2c3e50;
+	border: none;
+	border-radius: 25px;
+	font-weight: bold;
+	font-size: 16px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#restart-btn {
+	display: none;
+	margin: 5px auto 0;
+	position: relative;
+	top: -5px;
+}
+
+#restart-during-game {
+	display: none;
+	margin: 20px auto 0;
+}
+
+.result-content {
+	display: none;
+	color: white;
+	text-align: center;
+	padding-bottom: 5px;
+}
+
+.result-name {
+	font-size: 22px;
+	color: #ffd700;
+	margin-bottom: 10px;
+}
+
+.character-image {
+	width: 150px;
+	height: 150px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 4px solid #ffd700;
+	margin: 0 auto 10px;
+	display: block;
+}
+
+.result-description {
+	font-size: 14px;
+	line-height: 1.6;
+	text-align: left;
+	padding: 0 20px;
+	margin-bottom: 15px;
+	max-height: 200px;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: #ffd700 rgba(255, 255, 255, 0.1);
+}
+
+.result-description::-webkit-scrollbar {
+	width: 6px;
+}
+
+.result-description::-webkit-scrollbar-track {
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 3px;
+}
+
+.result-description::-webkit-scrollbar-thumb {
+	background-color: #ffd700;
+	border-radius: 3px;
+}
+
+.guess-confirmation {
+	margin-top: 20px;
+	text-align: center;
+}
+
+.guess-question {
+	font-size: 16px;
+	color: #ffd700;
+	margin-bottom: 5px;
+}
+
+.final-message {
+	font-size: 20px;
+	color: #ffd700;
+	margin: 10px 0;
+	padding: 0;
+	text-align: center;
+}
+
+@media (max-width: 1440px) {
+	#FotoGenio {
+		top: 115px;
+		right: 35px;
+		width: 280px;
+	}
+
+	#dialogoFumetto {
+		top: -55px;
+		right: 185px;
+		width: 360px;
+	}
+
+	.testo-fumetto {
+		top: 85px;
+		right: 185px;
+		width: 360px;
+		font-size: 14px;
+	}
+
+	.contenitore {
+		top: 30px;
+		left: 40px;
+		width: 560px;
+		height: auto;
+		max-height: calc(100vh - 60px);
+		padding: 24px;
+		overflow-y: auto;
+	}
+
+	.contenitore.game-mode {
+		top: 130px;
+		left: 70px;
+		width: 480px;
+		height: 240px;
+	}
+
+	.contenitore.result-mode {
+		top: 25px;
+		height: auto;
+		max-height: calc(100vh - 50px);
+	}
+
+	.character-image {
+		width: 120px;
+		height: 120px;
+	}
+
+	.result-description {
+		max-height: 150px;
+	}
+}
+
+@media (max-width: 1024px) {
+	#FotoGenio {
+		top: 130px;
+		right: 20px;
+		width: 230px;
+	}
+
+	#dialogoFumetto {
+		top: -30px;
+		right: 130px;
+		width: 310px;
+	}
+
+	.testo-fumetto {
+		top: 90px;
+		right: 130px;
+		width: 310px;
+		font-size: 13px;
+		padding: 0 24px;
+		box-sizing: border-box;
+	}
+
+	.contenitore {
+		top: 35px;
+		left: 25px;
+		width: 500px;
+		padding: 22px;
+	}
+
+	.contenitore.game-mode {
+		top: 130px;
+		left: 35px;
+		width: 450px;
+		height: 230px;
+	}
+
+	.contenitore.result-mode {
+		width: 500px;
+	}
+}
+
+@media (max-width: 900px) {
+	body {
+		height: auto;
+		min-height: 100vh;
+		background-attachment: fixed;
+		overflow-x: hidden;
+		overflow-y: auto;
+	}
+
+	.main-container {
+		height: auto;
+		min-height: 100vh;
+		padding-top: 1px;
+		padding-bottom: 30px;
+		box-sizing: border-box;
+	}
+
+	#FotoGenio {
+		top: 20px;
+		left: calc(50% - 210px);
+		right: auto;
+		width: 165px;
+		height: auto;
+		z-index: 10;
+	}
+
+	#dialogoFumetto {
+		top: -15px;
+		left: calc(50% - 65px);
+		right: auto;
+		width: 275px;
+		height: 275px;
+		object-fit: contain;
+		transform: scaleX(-1);
+		z-index: 9;
+	}
+
+	.testo-fumetto {
+		top: -15px;
+		left: calc(50% - 65px);
+		right: auto;
+		width: 275px;
+		height: 275px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		padding: 46px 28px 84px 28px;
+		box-sizing: border-box;
+		font-size: 13px;
+		line-height: 1.25;
+		color: #000;
+		text-shadow: none;
+		z-index: 11;
+	}
+
+	.contenitore,
+	.contenitore.game-mode,
+	.contenitore.result-mode {
+		position: relative;
+		top: auto;
+		left: auto;
+		width: 90%;
+		max-width: 600px;
+		height: auto;
+		max-height: none;
+		margin: 250px auto 0;
+		overflow: visible;
+	}
+
+	.contenitore.game-mode {
+		min-height: 210px;
+	}
+}
+
+@media (max-width: 768px) {
+	body {
+		height: auto;
+		min-height: 100vh;
+		background-attachment: fixed;
+		overflow-x: hidden;
+		overflow-y: auto;
+	}
+
+	.main-container {
+		height: auto;
+		min-height: 100vh;
+		padding-top: 1px;
+		padding-bottom: 24px;
+		box-sizing: border-box;
+	}
+
+	#FotoGenio {
+		position: absolute;
+		top: 15px;
+		left: calc(50% - 190px);
+		right: auto;
+		width: 145px;
+		height: auto;
+		z-index: 10;
+	}
+
+	#dialogoFumetto {
+		position: absolute;
+		top: -15px;
+		left: calc(50% - 60px);
+		right: auto;
+		width: 250px;
+		height: 250px;
+		object-fit: contain;
+		transform: scaleX(-1);
+		z-index: 9;
+	}
+
+	.testo-fumetto {
+		position: absolute;
+		top: -15px;
+		left: calc(50% - 60px);
+		right: auto;
+		width: 250px;
+		height: 250px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		padding: 42px 26px 76px 26px;
+		box-sizing: border-box;
+		font-size: 12px;
+		line-height: 1.25;
+		color: #000;
+		text-shadow: none;
+		z-index: 11;
+	}
+
+	.contenitore,
+	.contenitore.game-mode,
+	.contenitore.result-mode {
+		position: relative;
+		top: auto;
+		left: auto;
+		transform: none;
+		width: 92%;
+		max-width: 520px;
+		height: auto;
+		max-height: none;
+		margin: 225px auto 0;
+		padding: 20px;
+		overflow: visible;
+	}
+
+	.contenitore.game-mode {
+		min-height: 190px;
+	}
+
+	.contenitore h1,
+	.contenitore.game-mode h1 {
+		font-size: 18px;
+		margin-bottom: 14px;
+	}
+
+	.contenitore p {
+		font-size: 14px;
+		line-height: 1.45;
+		margin-bottom: 12px;
+	}
+
+	.contenitore ul {
+		padding-left: 18px;
+		margin-bottom: 15px;
+	}
+
+	.contenitore li {
+		font-size: 13.5px;
+		margin-bottom: 6px;
+	}
+
+	.inizio-bottone,
+	.answer-btn,
+	.restart-btn {
+		padding: 10px 20px;
+		font-size: 14px;
+	}
+
+	.buttons-row,
+	.contenitore.result-mode .buttons-row {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 100%;
+		gap: 15px;
+		left: 0;
+	}
+
+	#restart-during-game {
+		margin: 10px auto 0;
+	}
+
+	#restart-btn {
+		margin: 12px auto 0;
+		top: 0;
+	}
+
+	.character-image {
+		width: 110px;
+		height: 110px;
+	}
+
+	.result-name {
+		font-size: 20px;
+	}
+
+	.result-description {
+		font-size: 13.5px;
+		line-height: 1.5;
+		padding: 0 10px;
+		max-height: 180px;
+		overflow-y: auto;
+	}
+
+	.final-message {
+		font-size: 17px;
+	}
+}
+
+@media (max-width: 480px) {
+	#FotoGenio {
+		top: 14px;
+		left: calc(50% - 178px);
+		width: 130px;
+	}
+
+	#dialogoFumetto {
+		top: -14px;
+		left: calc(50% - 57px);
+		width: 235px;
+		height: 235px;
+	}
+
+	.testo-fumetto {
+		top: -14px;
+		left: calc(50% - 57px);
+		width: 235px;
+		height: 235px;
+		padding: 38px 24px 72px 24px;
+		font-size: 11.5px;
+		line-height: 1.25;
+	}
+
+	.contenitore,
+	.contenitore.game-mode,
+	.contenitore.result-mode {
+		width: 92%;
+		max-width: 400px;
+		margin-top: 205px;
+		padding: 16px;
+	}
+}
+
+/* --- Smartphone Compatti (<= 360px) --- */
+@media (max-width: 360px) {
+	#FotoGenio {
+		top: 12px;
+		left: calc(50% - 156px);
+		width: 112px;
+	}
+
+	#dialogoFumetto {
+		top: -12px;
+		left: calc(50% - 52px);
+		width: 208px;
+		height: 208px;
+	}
+
+	.testo-fumetto {
+		top: -12px;
+		left: calc(50% - 52px);
+		width: 208px;
+		height: 208px;
+		padding: 34px 20px 64px 20px;
+		font-size: 10.5px;
+		line-height: 1.2;
+	}
+
+	.contenitore,
+	.contenitore.game-mode,
+	.contenitore.result-mode {
+		width: 94%;
+		margin-top: 180px;
+		padding: 14px;
+	}
+
+	.contenitore h1,
+	.contenitore.game-mode h1 {
+		font-size: 16px;
+	}
+
+	.contenitore p {
+		font-size: 13px;
+	}
+
+	.contenitore li {
+		font-size: 12.5px;
+	}
+
+	.character-image {
+		width: 95px;
+		height: 95px;
+	}
+}

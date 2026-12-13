@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akinator STEAM - Il Gioco delle Menti Brillanti</title>
+    <link rel="icon" type="image/png" href="/immagini/lampada_logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="genio-container">
+            <img src="/immagini/genio.png" alt="Genio" id="FotoGenio">
+        </div>
+        
+        <div class="contenitore">
+            <h1>Akinator STEAM - Il Gioco delle Menti Brillanti</h1>
+            <p>Pensa a un personaggio famoso nel mondo della scienza, della tecnologia, dell'ingegneria, dell'arte o della matematica... e lascia che il mio algoritmo intelligente scopra chi hai in mente!</p>
+            <p>Sei pronto a mettermi alla prova? Pensa a una mente geniale come:</p>
+            <ul>
+                <li><b>Leonardo da Vinci</b>, l'artista e inventore rinascimentale</li>
+                <li><b>Marie Curie</b>, pioniera della radioattività</li>
+                <li><b>Alan Turing</b>, padre dell'informatica</li>
+                <li><b>Katherine Johnson</b>, la matematica della NASA</li>
+                <li>o qualsiasi altro innovatore che ha cambiato il mondo STEAM</li>
+            </ul>
+            <p>Rispondi alle mie domande con "Sì" o "No" e vediamo se riesco a indovinare il tuo personaggio!</p>
+            <button class="inizio-bottone">INIZIA IL GIOCO</button>
+        
+            <div class="answer-buttons" id="answer-buttons">
+                <div class="buttons-row">
+                    <button class="answer-btn yes-btn" id="yes-btn">Sì</button>
+                    <button class="answer-btn no-btn" id="no-btn">No</button>
+                </div>
+                <button class="restart-btn" id="restart-during-game">RICOMINCIA</button>
+            </div>
+            
+            <div class="result-content" id="result-content">
+                <div class="result-name" id="result-name"></div>
+                <img id="character-image" class="character-image" src="" alt="Foto personaggio">
+                <div class="result-description" id="result-description"></div>
+                
+                <div class="guess-confirmation" id="guess-confirmation">
+                    <div class="guess-question">Ho indovinato il personaggio?</div>
+                    <div class="buttons-row">
+                        <button class="answer-btn yes-btn" id="confirm-yes-btn">Sì</button>
+                        <button class="answer-btn no-btn" id="confirm-no-btn">No</button>
+                    </div>
+                </div>
+                <div class="final-message" id="final-message"></div>
+            </div>
+            
+            <button class="restart-btn" id="restart-btn">RICOMINCIA</button>
+        </div>
+
+        <img src="/immagini/dialogoFumetto.png" alt="Fumetto" id="dialogoFumetto">
+        <div class="testo-fumetto">
+            <b>Pensi davvero di riuscire a nascondere <br>la tua mente brillante al mio genio?<br> Forza, stupiscimi... se ne sei capace!</b>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
